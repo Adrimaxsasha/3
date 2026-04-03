@@ -1,5 +1,8 @@
 const express = require("express");
 const cors = require("cors");
+require("dotenv").config();
+
+const connectDB = require("./config/db");
 
 const authRoutes = require("./routes/auth.routes");
 const profileRoutes = require("./routes/profile.routes");
@@ -9,6 +12,8 @@ const leaderboardRoutes = require("./routes/leaderboard.routes");
 const statsRoutes = require("./routes/stats.routes");
 
 const app = express();
+
+connectDB();
 
 app.use(cors());
 app.use(express.json());
@@ -31,7 +36,7 @@ app.use((req, res) => {
 app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(err.status || 500).json({
-    message: err.message || "Internal server error"
+    message: err.message || "Internal server error",
   });
 });
 
