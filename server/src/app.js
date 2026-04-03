@@ -3,6 +3,7 @@ const cors = require("cors");
 require("dotenv").config();
 
 const connectDB = require("./config/db");
+const seedData = require("./seed/seedData");
 
 const authRoutes = require("./routes/auth.routes");
 const profileRoutes = require("./routes/profile.routes");
@@ -12,8 +13,6 @@ const leaderboardRoutes = require("./routes/leaderboard.routes");
 const statsRoutes = require("./routes/stats.routes");
 
 const app = express();
-
-connectDB();
 
 app.use(cors());
 app.use(express.json());
@@ -42,6 +41,13 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+const startServer = async () => {
+  await connectDB();
+  await seedData();
+
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+};
+
+startServer();
